@@ -1,0 +1,29 @@
+CONVERSOR E UNIFICADOR DBC - SIA-SUS (PACOTE CORRIGIDO)
+
+IMPORTANTE: este pacote usa explicitamente Python 3.14.
+O erro anterior ocorreu porque o computador executou Python 3.15. A versao
+atual do PySUS declara compatibilidade com Python >=3.11 e <3.15.
+
+COMO USAR
+1. Instale Python 3.14 (64 bits) em https://www.python.org/downloads/
+   Na instalacao, mantenha habilitada a instalacao do Python Launcher (py).
+   Nao e necessario remover o Python 3.15 que ja esta instalado.
+2. Extraia este ZIP para uma pasta.
+3. Copie todos os arquivos .dbc para a pasta onde esta este LEIA-ME.
+4. De dois cliques em EXECUTAR_NO_WINDOWS.bat.
+5. O BAT instala/atualiza as dependencias usando especificamente Python 3.14.
+6. Ao final, os CSVs serao gravados nesta mesma pasta.
+
+RESULTADOS
+Os arquivos sao agrupados pelos dois primeiros caracteres do nome.
+Exemplos: PA com PA; BI com BI. Cada grupo gera um CSV separado, por exemplo:
+  SIA_PA_unificado.csv
+  SIA_BI_unificado.csv
+
+O CSV usa ponto e virgula como separador e UTF-8 com BOM para facilitar a
+abertura no Excel em portugues. A coluna ARQUIVO_DBC registra o arquivo de
+origem de cada linha. Os DBC originais nao sao alterados.
+
+OBSERVACAO
+Se houver mudanca na estrutura das colunas entre arquivos do mesmo grupo,
+o programa interrompe esse grupo para evitar perda ou desalinhamento de dados.
