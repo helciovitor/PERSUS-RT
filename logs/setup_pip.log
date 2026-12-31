@@ -1,0 +1,197 @@
+Collecting duckdb
+  Downloading duckdb-2.0.1-cp312-abi3-win_amd64.whl.metadata (4.1 kB)
+Collecting pyarrow
+  Downloading pyarrow-27.0.0-cp312-cp312-win_amd64.whl.metadata (3.0 kB)
+Collecting pandas
+  Downloading pandas-3.1.2-cp312-cp312-win_amd64.whl.metadata (16 kB)
+Collecting numpy
+  Downloading numpy-2.6.0-cp312-cp312-win_amd64.whl.metadata (6.8 kB)
+Collecting scipy
+  Downloading scipy-1.18.1-cp312-cp312-win_amd64.whl.metadata (61 kB)
+Collecting statsmodels
+  Downloading statsmodels-0.15.0-cp312-cp312-win_amd64.whl.metadata (9.6 kB)
+Collecting matplotlib
+  Downloading matplotlib-3.11.2-cp312-cp312-win_amd64.whl.metadata (80 kB)
+Collecting requests
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting beautifulsoup4
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting lxml
+  Downloading lxml-6.2.1-cp312-cp312-win_amd64.whl.metadata (4.7 kB)
+Collecting plotly
+  Downloading plotly-7.3.0-py3-none-any.whl.metadata (9.3 kB)
+Collecting pysus
+  Using cached pysus-2.12.4-py3-none-any.whl.metadata (1.6 kB)
+Collecting python-dateutil>=2.9.0 (from pandas)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from pandas)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting patsy>=0.5.6 (from statsmodels)
+  Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: packaging>=21.3 in .\.venv\Lib\site-packages (from statsmodels) (26.4)
+Collecting formulaic>=1.1.0 (from statsmodels)
+  Downloading formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Downloading contourpy-1.4.0-cp312-cp312-win_amd64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib)
+  Downloading fonttools-4.69.1-cp312-cp312-win_amd64.whl.metadata (150 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib)
+  Downloading kiwisolver-1.5.1-cp312-cp312-win_amd64.whl.metadata (5.2 kB)
+Collecting pillow>=9 (from matplotlib)
+  Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+Collecting pyparsing>=3 (from matplotlib)
+  Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl.metadata (44 kB)
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests)
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting certifi>=2023.5.7 (from requests)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4)
+  Downloading soupsieve-4.1.6-py3-none-any.whl.metadata (4.4 kB)
+Collecting typing-extensions>=4.0.0 (from beautifulsoup4)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting narwhals>=1.15.1 (from plotly)
+  Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting PyYAML<7.0.0,>=6.0.1 (from pysus)
+  Downloading pyyaml-6.0.5-cp312-cp312-win_amd64.whl.metadata (2.4 kB)
+Collecting Unidecode<2.0.0,>=1.3.6 (from pysus)
+  Using cached Unidecode-1.4.0-py3-none-any.whl.metadata (13 kB)
+Collecting aioftp<0.22.0,>=0.21.4 (from pysus)
+  Using cached aioftp-0.21.4-py3-none-any.whl.metadata (6.1 kB)
+Collecting anyio<5.0.0,>=4.13.0 (from pysus)
+  Downloading anyio-4.17.0-py3-none-any.whl.metadata (4.2 kB)
+Collecting bigtree<0.13.0,>=0.12.2 (from pysus)
+  Using cached bigtree-0.12.5-py3-none-any.whl.metadata (28 kB)
+Collecting boto3<2.0.0,>=1.42.89 (from pysus)
+  Downloading boto3-1.45.11-py3-none-any.whl.metadata (7.6 kB)
+Collecting chardet<8.0.0,>=7.4.0.post2 (from pysus)
+  Downloading chardet-7.8.0-cp312-cp312-win_amd64.whl.metadata (10 kB)
+Collecting dateparser<2.0.0,>=1.1.8 (from pysus)
+  Using cached dateparser-1.5.1-py3-none-any.whl.metadata (58 kB)
+Collecting dbfread==2.0.7 (from pysus)
+  Using cached dbfread-2.0.7-py2.py3-none-any.whl.metadata (3.3 kB)
+Collecting dotenv<0.10.0,>=0.9.9 (from pysus)
+  Using cached dotenv-0.9.9-py2.py3-none-any.whl.metadata (279 bytes)
+Collecting duckdb
+  Downloading duckdb-1.5.6-cp312-cp312-win_amd64.whl.metadata (4.2 kB)
+Collecting duckdb-engine<0.18.0,>=0.17.0 (from pysus)
+  Using cached duckdb_engine-0.17.0-py3-none-any.whl.metadata (8.4 kB)
+Collecting fastparquet<=2024.11.0,>=2023.10.1 (from pysus)
+  Downloading fastparquet-2024.11.0-cp312-cp312-win_amd64.whl.metadata (4.3 kB)
+Collecting httpx>=0.28.0 (from pysus)
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting humanize<5.0.0,>=4.8.0 (from pysus)
+  Downloading humanize-4.17.0-py3-none-any.whl.metadata (8.2 kB)
+Collecting loguru<0.7.0,>=0.6.0 (from pysus)
+  Downloading loguru-0.6.0-py3-none-any.whl.metadata (21 kB)
+Collecting pandas
+  Downloading pandas-2.3.3-cp312-cp312-win_amd64.whl.metadata (19 kB)
+Collecting pydantic<3.0.0,>=2.12.5 (from pysus)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pyreaddbc>=2.0.4 (from pysus)
+  Downloading pyreaddbc-2.0.4-cp312-cp312-win_amd64.whl.metadata (3.3 kB)
+Collecting pysus
+  Downloading pysus-2.12.3-py3-none-any.whl.metadata (1.6 kB)
+INFO: pip is looking at multiple versions of pysus to determine which version is compatible with other requirements. This could take a while.
+  Downloading pysus-2.12.2-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.12.1-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.12.0-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.11.7-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.11.6-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.11.5-py3-none-any.whl.metadata (1.6 kB)
+INFO: pip is still looking at multiple versions of pysus to determine which version is compatible with other requirements. This could take a while.
+  Downloading pysus-2.11.4-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.11.3-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.11.2-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.11.1-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.11.0-py3-none-any.whl.metadata (1.6 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading pysus-2.10.7-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.10.6-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.10.5-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.10.4-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.10.3-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.10.2-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.10.1-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.10.0-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.9.0-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.8.0-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.7.0-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.6.5-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.6.4-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.6.3-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.6.2-py3-none-any.whl.metadata (1.6 kB)
+  Downloading pysus-2.6.1-py3-none-any.whl.metadata (1.7 kB)
+  Downloading pysus-2.6.0-py3-none-any.whl.metadata (1.7 kB)
+  Downloading pysus-2.5.0-py3-none-any.whl.metadata (1.7 kB)
+  Downloading pysus-2.4.0-py3-none-any.whl.metadata (1.7 kB)
+  Downloading pysus-2.3.0-py3-none-any.whl.metadata (1.8 kB)
+  Downloading pysus-2.2.0-py3-none-any.whl.metadata (1.7 kB)
+  Downloading pysus-2.1.0-py3-none-any.whl.metadata (1.8 kB)
+  Downloading pysus-2.0.4-py3-none-any.whl.metadata (1.8 kB)
+  Downloading pysus-2.0.3-py3-none-any.whl.metadata (1.8 kB)
+  Downloading pysus-2.0.2-py3-none-any.whl.metadata (1.7 kB)
+  Downloading pysus-2.0.1-py3-none-any.whl.metadata (1.7 kB)
+  Downloading pysus-2.0.0-py3-none-any.whl.metadata (1.7 kB)
+  Downloading pysus-1.0.1-py3-none-any.whl.metadata (1.3 kB)
+Collecting elasticsearch==7.16.2 (from elasticsearch[preprocessing]==7.16.2->pysus)
+  Downloading elasticsearch-7.16.2-py2.py3-none-any.whl.metadata (5.7 kB)
+Collecting pycparser==2.21 (from pysus)
+  Downloading pycparser-2.21-py2.py3-none-any.whl.metadata (1.1 kB)
+Collecting pysus
+  Downloading pysus-1.0.0-py3-none-any.whl.metadata (1.3 kB)
+  Downloading pysus-0.15.0-py3-none-any.whl.metadata (1.3 kB)
+Collecting cffi==1.15.1 (from pysus)
+  Using cached cffi-1.15.1.tar.gz (508 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  Getting requirements to build wheel did not run successfully.
+  exit code: 1
+  
+  [33 lines of output]
+  Traceback (most recent call last):
+    File "C:\Users\user\Desktop\Dr HÚlcio\PersusRT\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 406, in <module>
+      main()
+    File "C:\Users\user\Desktop\Dr HÚlcio\PersusRT\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 381, in main
+      json_out["return_val"] = hook(**hook_input["kwargs"])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\user\Desktop\Dr HÚlcio\PersusRT\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 149, in get_requires_for_build_wheel
+      return hook(config_settings)
+             ^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-iavhokbw\overlay\Lib\site-packages\setuptools\build_meta.py", line 333, in get_requires_for_build_wheel
+      return self._get_build_requires(config_settings, requirements=[])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-iavhokbw\overlay\Lib\site-packages\setuptools\build_meta.py", line 301, in _get_build_requires
+      self.run_setup()
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-iavhokbw\overlay\Lib\site-packages\setuptools\build_meta.py", line 520, in run_setup
+      super().run_setup(setup_script=setup_script)
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-iavhokbw\overlay\Lib\site-packages\setuptools\build_meta.py", line 317, in run_setup
+      exec(code, locals())  # noqa: S102 # exec is intentional here
+      ^^^^^^^^^^^^^^^^^^^^
+    File "<string>", line 126, in <module>
+    File "<string>", line 105, in uses_msvc
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-iavhokbw\overlay\Lib\site-packages\setuptools\_distutils\command\config.py", line 205, in try_compile
+      self._compile(body, headers, include_dirs, lang)
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-iavhokbw\overlay\Lib\site-packages\setuptools\_distutils\command\config.py", line 129, in _compile
+      self.compiler.compile([src], include_dirs=include_dirs)
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-iavhokbw\overlay\Lib\site-packages\setuptools\_distutils\compilers\C\msvc.py", line 444, in compile
+      self.initialize()
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-iavhokbw\overlay\Lib\site-packages\setuptools\_distutils\compilers\C\msvc.py", line 354, in initialize
+      vc_env = _get_vc_env(plat_spec)
+               ^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-iavhokbw\overlay\Lib\site-packages\setuptools\_distutils\compilers\C\msvc.py", line 152, in _get_vc_env
+      raise PlatformError(
+  distutils.compilers.errors.PlatformError: Microsoft Visual C++ 14.0 or greater is required. Get it with "Microsoft C++ Build Tools": https://visualstudio.microsoft.com/visual-cpp-build-tools/
+  [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'cffi' when getting requirements to build wheel

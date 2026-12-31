@@ -1,0 +1,12 @@
+limpa carregada: 1129599 linhas; intermunicipais: 681087
+
+=== C21 t0=202203 macro=3527 reg=35071 cnes=2704900 ===
+  C21 concluÝdo em 25.7s
+  pre_vs_pos.csv: 18 linhas
+  did_resultados.csv: 18 linhas
+  sensibilidade_clusters.csv: 22 linhas
+  volume_poisson.csv: 2 linhas
+  absorcao_direta.csv: 4 linhas
+  event_study_mensal.csv: 96 linhas
+  sensibilidade_janela_24_13.csv: 10 linhas
+concluÝdo 27.070879697799683

@@ -1,0 +1,15 @@
+item,valor
+cnes_total,250
+cnes_destino_coorte,221
+cnes_persus_qualquer,100
+cnes_destino_persus,71
+fonte_geo_cep8,225
+fonte_geo_cep5,20
+fonte_geo_sede,5
+flag_fallback_sede,5
+flag_cep_uf_divergente,0
+flag_cep_nao_encontrado,5
+flag_ficha_html,5
+consultas_ficha_html,5
+fontes_cep,"{'CNES_ST_2611': 143, 'v4_cep_radioterapia': 98, 'SEDE_MUNICIPAL': 5, 'CNES_ST_2212': 2, 'CNES_ST_2112': 1, 'CNES_ST_2512': 1}"
+sem_coordenada,0

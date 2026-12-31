@@ -1,0 +1,11 @@
+item,valor
+ufs_processadas,27
+ufs_faltantes,
+cep8_unicos,931499
+cep5_unicos,24649
+cep8_dup_interestadual_descartados,6
+cep5_dup_interestadual_descartados,5
+lat_min_cep8,-33.68873
+lat_max_cep8,4.668589
+lon_min_cep8,-72.926017
+lon_max_cep8,-32.413347

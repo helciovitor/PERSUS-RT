@@ -1,0 +1,62 @@
+[RO] jß processada; pulando
+[AC] jß processada; pulando
+[AM] jß processada; pulando
+[RR] jß processada; pulando
+[PA] jß processada; pulando
+[AP] jß processada; pulando
+[TO] jß processada; pulando
+[MA] jß processada; pulando
+[PI] jß processada; pulando
+[CE] jß processada; pulando
+[RN] jß processada; pulando
+[PB] jß processada; pulando
+[PE] jß processada; pulando
+[AL] jß processada; pulando
+[SE] jß processada; pulando
+[BA] jß processada; pulando
+[MG] jß processada; pulando
+[ES] jß processada; pulando
+[RJ] jß processada; pulando
+[SP] jß processada; pulando
+[PR] baixando 41_PR.zip...
+[PR] baixado 242.1 MB
+[PR] CSV 1005 MB extraÝdo; agregando...
+[PR] ok em 16s
+[SC] baixando 42_SC.zip...
+[SC] baixado 118.6 MB
+[SC] CSV 683 MB extraÝdo; agregando...
+[SC] ok em 12s
+[RS] baixando 43_RS.zip...
+[RS] baixado 247.2 MB
+[RS] CSV 1052 MB extraÝdo; agregando...
+[RS] ok em 16s
+[MS] baixando 50_MS.zip...
+[MS] baixado 29.8 MB
+[MS] CSV 250 MB extraÝdo; agregando...
+[MS] ok em 3s
+[MT] baixando 51_MT.zip...
+[MT] baixado 37.8 MB
+[MT] CSV 322 MB extraÝdo; agregando...
+[MT] ok em 5s
+[GO] baixando 52_GO.zip...
+[GO] baixado 120.8 MB
+[GO] CSV 671 MB extraÝdo; agregando...
+[GO] ok em 9s
+[DF] baixando 53_DF.zip...
+[DF] baixado 19.8 MB
+[DF] CSV 236 MB extraÝdo; agregando...
+[DF] ok em 3s
+UFs processadas: 27 -> AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\Dr HÚlcio\PersusRT\src\s05_cnefe_cep.py", line 313, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\user\Desktop\Dr HÚlcio\PersusRT\src\s05_cnefe_cep.py", line 308, in main
+    consolidar()
+  File "C:\Users\user\Desktop\Dr HÚlcio\PersusRT\src\s05_cnefe_cep.py", line 231, in consolidar
+    con.execute(f"""
+_duckdb.BinderException: Binder Error: Referenced column "cep8" not found in FROM clause!
+Candidate bindings: "cep"
+
+LINE 3:         SELECT *, row_number() OVER (PARTITION BY cep8 ORDER BY n_enderecos DESC) AS rn
+                                                          ^^^^

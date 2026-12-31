@@ -1,0 +1,27 @@
+{'item': 'cnes_total', 'valor': 250}
+{'item': 'cnes_destino_coorte', 'valor': 221}
+{'item': 'cnes_persus_qualquer', 'valor': 100}
+{'item': 'cnes_destino_persus', 'valor': 71}
+{'item': 'fonte_geo_cep8', 'valor': 225}
+{'item': 'fonte_geo_cep5', 'valor': 20}
+{'item': 'fonte_geo_sede', 'valor': 5}
+{'item': 'flag_fallback_sede', 'valor': 5}
+{'item': 'flag_cep_uf_divergente', 'valor': 0}
+{'item': 'flag_cep_nao_encontrado', 'valor': 5}
+{'item': 'flag_ficha_html', 'valor': 5}
+{'item': 'consultas_ficha_html', 'valor': 5}
+{'item': 'fontes_cep', 'valor': {'CNES_ST_2611': 143, 'v4_cep_radioterapia': 98, 'SEDE_MUNICIPAL': 5, 'CNES_ST_2212': 2, 'CNES_ST_2112': 1, 'CNES_ST_2512': 1}}
+{'item': 'sem_coordenada', 'valor': 0}
+
+Fallback sede:
+   cnes uf_destino cod_municipio_destino cep_informado id_projeto_persus                                                                                                                          tentativas
+0010510         DF                530010      70310500                C5 v4_cep_radioterapia:70310500->nao_encontrado | CNES_ST_2611_fallback:70310500->nao_encontrado | FICHA_HTML:70310500->nao_encontrado
+0013633         PR                410400      83433630               C68 v4_cep_radioterapia:83433630->nao_encontrado | CNES_ST_2611_fallback:83434286->nao_encontrado | FICHA_HTML:83434286->nao_encontrado
+2082187         SP                354340      14048900                                                                           CNES_ST_2611:14048900->nao_encontrado | FICHA_HTML:14048900->nao_encontrado
+4586298         SE                280350      49402732                                                                           CNES_ST_2611:49402732->nao_encontrado | FICHA_HTML:49402732->nao_encontrado
+9672427         CE                230760      62937899                                                                           CNES_ST_2611:62937899->nao_encontrado | FICHA_HTML:62937899->nao_encontrado
+
+UF divergente:
+Empty DataFrame
+Columns: [cnes, uf_destino, cep_informado, fonte_cep, tentativas]
+Index: []

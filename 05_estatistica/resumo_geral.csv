@@ -1,0 +1,4 @@
+﻿base,grupo,valor,n,dist_mediana,dist_p25,dist_p75,dist_media,dist_p90,pct_intra_municipal,pct_intermunicipal,tempo_mediana_dias,tempo_p90_dias
+completa,geral,Brasil,1132463,21.041,7.226,74.318,71.567,183.005,39.75,60.25,154.0,544.0
+limpa,geral,Brasil,1129599,20.9,7.208,73.801,69.791,181.416,39.71,60.29,154.0,544.0
+intermunicipais,geral,Brasil,681087,57.674,25.707,125.551,110.772,256.558,0.0,100.0,156.0,539.0

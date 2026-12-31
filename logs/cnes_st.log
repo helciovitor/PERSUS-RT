@@ -1,0 +1,14 @@
+CNES de destino ·nicos: 221
+snapshot 202611 jß coletado: 217
+faltantes no 202611: ['0015598', '2030705', '2196972', '2772566']
+buscando faltantes em 2610: ['0015598', '2030705', '2196972', '2772566']
+buscando faltantes em 2512: ['0015598', '2030705', '2196972', '2772566']
+  BA 2512: 1 CNES alvo
+buscando faltantes em 2412: ['0015598', '2030705', '2196972']
+buscando faltantes em 2312: ['0015598', '2030705', '2196972']
+buscando faltantes em 2212: ['0015598', '2030705', '2196972']
+  PR 2212: 1 CNES alvo
+  SP 2212: 1 CNES alvo
+buscando faltantes em 2112: ['2196972']
+  MG 2112: 1 CNES alvo
+ainda faltantes: []

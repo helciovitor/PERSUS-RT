@@ -1,0 +1,92 @@
+Collecting pysus<3.0,>=2.12.4
+  Using cached pysus-2.12.4-py3-none-any.whl.metadata (1.6 kB)
+Collecting duckdb
+  Using cached duckdb-2.0.1-cp312-abi3-win_amd64.whl.metadata (4.1 kB)
+Collecting pyarrow
+  Downloading pyarrow-27.0.0-cp314-cp314-win_amd64.whl.metadata (3.0 kB)
+Collecting PyYAML<7.0.0,>=6.0.1 (from pysus<3.0,>=2.12.4)
+  Using cached pyyaml-6.0.5-cp314-cp314-win_amd64.whl.metadata (2.4 kB)
+Collecting Unidecode<2.0.0,>=1.3.6 (from pysus<3.0,>=2.12.4)
+  Using cached Unidecode-1.4.0-py3-none-any.whl.metadata (13 kB)
+Collecting aioftp<0.22.0,>=0.21.4 (from pysus<3.0,>=2.12.4)
+  Using cached aioftp-0.21.4-py3-none-any.whl.metadata (6.1 kB)
+Collecting anyio<5.0.0,>=4.13.0 (from pysus<3.0,>=2.12.4)
+  Using cached anyio-4.17.0-py3-none-any.whl.metadata (4.2 kB)
+Collecting bigtree<0.13.0,>=0.12.2 (from pysus<3.0,>=2.12.4)
+  Using cached bigtree-0.12.5-py3-none-any.whl.metadata (28 kB)
+Collecting boto3<2.0.0,>=1.42.89 (from pysus<3.0,>=2.12.4)
+  Using cached boto3-1.45.11-py3-none-any.whl.metadata (7.6 kB)
+Collecting chardet<8.0.0,>=7.4.0.post2 (from pysus<3.0,>=2.12.4)
+  Downloading chardet-7.8.0-cp314-cp314-win_amd64.whl.metadata (10 kB)
+Collecting dateparser<2.0.0,>=1.1.8 (from pysus<3.0,>=2.12.4)
+  Using cached dateparser-1.5.1-py3-none-any.whl.metadata (58 kB)
+Collecting dbfread==2.0.7 (from pysus<3.0,>=2.12.4)
+  Using cached dbfread-2.0.7-py2.py3-none-any.whl.metadata (3.3 kB)
+Collecting dotenv<0.10.0,>=0.9.9 (from pysus<3.0,>=2.12.4)
+  Using cached dotenv-0.9.9-py2.py3-none-any.whl.metadata (279 bytes)
+Collecting duckdb
+  Using cached duckdb-1.5.6-cp314-cp314-win_amd64.whl.metadata (4.2 kB)
+Collecting duckdb-engine<0.18.0,>=0.17.0 (from pysus<3.0,>=2.12.4)
+  Using cached duckdb_engine-0.17.0-py3-none-any.whl.metadata (8.4 kB)
+Collecting fastparquet<=2024.11.0,>=2023.10.1 (from pysus<3.0,>=2.12.4)
+  Using cached fastparquet-2024.11.0.tar.gz (467 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  Getting requirements to build wheel did not run successfully.
+  exit code: 1
+  
+  [46 lines of output]
+  Traceback (most recent call last):
+    File "C:\Users\user\Desktop\Dr HÚlcio\PersusRT\.venv314\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 406, in <module>
+      main()
+      ~~~~^^
+    File "C:\Users\user\Desktop\Dr HÚlcio\PersusRT\.venv314\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 381, in main
+      json_out["return_val"] = hook(**hook_input["kwargs"])
+                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\user\Desktop\Dr HÚlcio\PersusRT\.venv314\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 149, in get_requires_for_build_wheel
+      return hook(config_settings)
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-u9e35s63\overlay\Lib\site-packages\setuptools\build_meta.py", line 333, in get_requires_for_build_wheel
+      return self._get_build_requires(config_settings, requirements=[])
+             ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-u9e35s63\overlay\Lib\site-packages\setuptools\build_meta.py", line 301, in _get_build_requires
+      self.run_setup()
+      ~~~~~~~~~~~~~~^^
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-u9e35s63\overlay\Lib\site-packages\setuptools\build_meta.py", line 520, in run_setup
+      super().run_setup(setup_script=setup_script)
+      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\user\AppData\Local\Temp\pip-build-env-u9e35s63\overlay\Lib\site-packages\setuptools\build_meta.py", line 317, in run_setup
+      exec(code, locals())  # noqa: S102 # exec is intentional here
+      ~~~~^^^^^^^^^^^^^^^^
+    File "<string>", line 47, in <module>
+    File "C:\Users\user\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 396, in call
+      with Popen(*popenargs, **kwargs) as p:
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\user\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 1039, in __init__
+      self._execute_child(args, executable, preexec_fn, close_fds,
+      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          pass_fds, cwd, env,
+                          ^^^^^^^^^^^^^^^^^^^
+      ...<5 lines>...
+                          gid, gids, uid, umask,
+                          ^^^^^^^^^^^^^^^^^^^^^^
+                          start_new_session, process_group)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\user\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 1553, in _execute_child
+      hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                               # no special security
+                               ^^^^^^^^^^^^^^^^^^^^^
+      ...<4 lines>...
+                               cwd,
+                               ^^^^
+                               startupinfo)
+                               ^^^^^^^^^^^^
+  FileNotFoundError: [WinError 2] O sistema nÒo pode encontrar o arquivo especificado
+  [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'fastparquet' when getting requirements to build wheel

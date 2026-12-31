@@ -1,0 +1,32 @@
+Lendo Parquets por arquivo...
+ar_bronze: 3202740
+ar_apac: 1132463
+Gravando Parquets...
+{'item': 'linhas_bronze_201201_202610', 'valor': 3202740}
+{'item': 'linhas_coorte_201907_202610', 'valor': 1132463}
+{'item': 'competencias_coorte', 'valor': 88}
+{'item': 'min_ap_cmp', 'valor': '201907'}
+{'item': 'max_ap_cmp', 'valor': '202610'}
+{'item': 'ufs_estabelecimento_coorte', 'valor': 26}
+{'item': 'ufs_arquivo_coorte', 'valor': 26}
+{'item': 'ap_cmp_diferente_arquivo', 'valor': 144991}
+{'item': 'ap_cmp_anterior_arquivo', 'valor': 144991}
+{'item': 'ap_cmp_posterior_arquivo', 'valor': 0}
+{'item': 'ap_ufmun_uf_difere_arquivo', 'valor': 0}
+{'item': 'uf_estab_nulo', 'valor': 0}
+{'item': 'ap_coduni_nao_7dig', 'valor': 0}
+{'item': 'ap_ufmun_nao_6dig', 'valor': 0}
+{'item': 'ap_munpcn_nao_6dig', 'valor': 0}
+{'item': 'cid_primario_vazio', 'valor': 0}
+{'item': 'duplicatas_exatas_linhas_excedentes_chave_amplia', 'valor': 0}
+{'item': 'ap_autoriz_distintos', 'valor': 1132463}
+{'item': 'ap_autoriz_vazio', 'valor': 0}
+{'item': 'duplicatas_chave_autoriz_coduni_cmp', 'valor': 0}
+{'item': 'grupos_mesmo_cns_cnes_cmp_datas_nao_dedup', 'valor': 27716}
+{'item': 'linhas_em_grupos_mesmo_cns_cnes_cmp_datas_nao_dedup', 'valor': 173743}
+{'item': 'cns_vazio', 'valor': 148976}
+{'item': 'celulas_uf_mes_grade', 'valor': 2376}
+{'item': 'celulas_uf_mes_com_linhas', 'valor': 2177}
+{'item': 'celulas_uf_mes_zero', 'valor': 199}
+{'item': 'competencias_com_27_ufs_com_linhas', 'valor': 0}
+{'item': 'ufs_com_88_meses_com_linhas', 'valor': 22}

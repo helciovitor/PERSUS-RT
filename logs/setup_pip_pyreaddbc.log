@@ -1,0 +1,8 @@
+Collecting pyreaddbc
+  Using cached pyreaddbc-2.0.4-cp312-cp312-win_amd64.whl.metadata (3.3 kB)
+Collecting dbfread<3,>=2.0.7 (from pyreaddbc)
+  Using cached dbfread-2.0.7-py2.py3-none-any.whl.metadata (3.3 kB)
+Downloading pyreaddbc-2.0.4-cp312-cp312-win_amd64.whl (33 kB)
+Downloading dbfread-2.0.7-py2.py3-none-any.whl (20 kB)
+Installing collected packages: dbfread, pyreaddbc
+Successfully installed dbfread-2.0.7 pyreaddbc-2.0.4

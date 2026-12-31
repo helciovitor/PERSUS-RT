@@ -1,0 +1,50 @@
+limpa carregada: 1129599 linhas; intermunicipais: 681087
+resumos gerais gravados
+
+=== C21 t0=202203 macro=3527 reg=35071 cnes=2704900 ===
+  C21 concluÝdo em 25.0s
+
+=== C22 t0=202509 macro=5302 reg=53001 cnes=0010499 ===
+  C22 concluÝdo em 29.3s
+
+=== C24 t0=202202 macro=4215 reg=42005 cnes=2522691 ===
+  C24 concluÝdo em 23.8s
+
+=== C31 t0=202505 macro=5101 reg=51013 cnes=2396866 ===
+  C31 concluÝdo em 28.7s
+
+=== C33 t0=202404 macro=3534 reg=35015 cnes=2080273 ===
+  C33 concluÝdo em 25.7s
+
+=== C35 t0=202310 macro=3528 reg=35141 cnes=2096498 ===
+  C35 concluÝdo em 26.0s
+
+=== C36 t0=202310 macro=4210 reg=42016 cnes=2491710 ===
+  C36 concluÝdo em 25.7s
+
+=== C38 t0=202308 macro=4309 reg=43022 cnes=2261987 ===
+  C38 concluÝdo em 26.2s
+
+=== C40 t0=202410 macro=4217 reg=42008 cnes=2560771 ===
+C:\Users\user\Desktop\Dr HÚlcio\PersusRT\src\s10_analises_estatisticas.py:591: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  res = sm.OLS(y, X).fit(cov_type="HC3")
+C:\Users\user\Desktop\Dr HÚlcio\PersusRT\.venv\Lib\site-packages\statsmodels\base\model.py:1988: ValueWarning: covariance of constraints does not have full rank. The number of constraints is 11, but rank is 8
+  res = self.wald_test(
+  C40 concluÝdo em 27.4s
+
+=== C41 t0=202408 macro=2310 reg=23001 cnes=2611686 ===
+  C41 concluÝdo em 27.9s
+
+=== C43 t0=202507 macro=3526 reg=35171 cnes=2085194 ===
+  C43 concluÝdo em 29.6s
+
+=== C45 t0=202505 macro=3533 reg=35093 cnes=2083116 ===
+  C45 concluÝdo em 28.5s
+  pre_vs_pos.csv: 216 linhas
+  did_resultados.csv: 216 linhas
+  sensibilidade_clusters.csv: 264 linhas
+  volume_poisson.csv: 24 linhas
+  absorcao_direta.csv: 48 linhas
+  event_study_mensal.csv: 1152 linhas
+  sensibilidade_janela_24_13.csv: 120 linhas
+concluÝdo 327.92898988723755

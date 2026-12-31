@@ -1,0 +1,11 @@
+# Ambiente e caches (mantidos fora por segurança/tamanho local do ambiente)
+.venv/
+.venv314/
+__pycache__/
+*.pyc
+*.pyo
+.Rhistory
+
+# Sistema
+.DS_Store
+Thumbs.db

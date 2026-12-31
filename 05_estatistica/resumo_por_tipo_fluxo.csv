@@ -1,0 +1,16 @@
+﻿base,valor,n,dist_mediana,dist_p25,dist_p75,dist_media,dist_p90,pct_intra_municipal,pct_intermunicipal,tempo_mediana_dias
+completa,Intra-municipal,450166,5.752,3.038,9.973,8.474,15.717,100.0,0.0,152.0
+completa,Intra-regional,248803,25.438,14.957,43.197,34.027,68.306,0.0,100.0,150.0
+completa,Intra-macrorregional,239841,71.804,44.747,111.596,86.072,167.406,0.0,100.0,153.0
+completa,Inter-macrorregional (mesma UF),167239,155.913,72.625,275.308,191.217,400.498,0.0,100.0,172.0
+completa,Interestadual,26410,348.508,197.19,758.718,611.253,1616.997,0.0,100.0,136.0
+completa,NE,4,190.085,49.793,349.781,209.489,408.979,0.0,0.0,63.0
+limpa,Intra-municipal,448512,5.726,3.028,9.906,7.561,15.494,100.0,0.0,152.0
+limpa,Intra-regional,248778,25.438,14.957,43.196,33.888,68.306,0.0,100.0,150.0
+limpa,Intra-macrorregional,239826,71.796,44.747,111.563,86.011,167.406,0.0,100.0,153.0
+limpa,Inter-macrorregional (mesma UF),167221,155.913,72.625,275.308,191.107,400.498,0.0,100.0,172.0
+limpa,Interestadual,25262,346.753,199.701,694.472,571.207,1506.86,0.0,100.0,135.0
+intermunicipais,Intra-regional,248778,25.438,14.957,43.196,33.888,68.306,0.0,100.0,150.0
+intermunicipais,Intra-macrorregional,239826,71.796,44.747,111.563,86.011,167.406,0.0,100.0,153.0
+intermunicipais,Inter-macrorregional (mesma UF),167221,155.913,72.625,275.308,191.107,400.498,0.0,100.0,172.0
+intermunicipais,Interestadual,25262,346.753,199.701,694.472,571.207,1506.86,0.0,100.0,135.0

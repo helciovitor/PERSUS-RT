@@ -1,0 +1,26 @@
+item,valor
+linhas_mestra,1132463
+linhas_limpa,1129599
+pares_unicos_haversine,414668
+pares_unicos_nulos,0
+dist_nula_mestra,0
+df_orig_normalizados,33
+df_dest_normalizados,0
+mun_sem_match,4
+dist_fonte_geo_origem,cep8=1055668; cep5=71350; Sede_municipal=5445
+dist_fonte_geo_destino,cep8=1033490; cep5=72013; Sede_municipal=26960
+dist_fonte_cep_destino,CNES_ST_2611=755442; v4_cep_radioterapia=347117; SEDE_MUNICIPAL=26960; CNES_ST_2212=1739; CNES_ST_2512=740; CNES_ST_2112=465
+dist_tipo_fluxo,Intra-municipal=450166; Intra-regional=248803; Intra-macrorregional=239841; Inter-macrorregional (mesma UF)=167239; Interestadual=26410; NULL=4
+flag_cep_discordante_ou_outlier,2860
+flag_cep_uf_divergente,664
+flag_intra_mun_gt100km,1654
+flag_outlier_gt2500km,583
+flag_cep_nao_encontrado_orig,5445
+flag_fallback_sede_origem,5445
+flag_cep_nao_encontrado_dest,26960
+flag_fallback_sede_dest,26960
+flag_ficha_html_dest,26960
+flag_destino_persus,365488
+flag_destino_greenfield,14731
+dist_mestra_n_media_mediana_p25_p75_p90_max,1132463 | 71.57 | 21.04 | 7.23 | 74.32 | 183.01 | 3788.72
+dist_limpa_n_media_mediana_p25_p75_p90_max,1129599 | 69.79 | 20.9 | 7.21 | 73.8 | 181.42 | 2495.04

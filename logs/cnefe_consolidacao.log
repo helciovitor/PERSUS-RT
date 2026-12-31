@@ -1,0 +1,12 @@
+UFs processadas: 27 -> AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO
+duplicatas interestaduais cep8: 6 cep5: 5
+{'item': 'ufs_processadas', 'valor': 27}
+{'item': 'ufs_faltantes', 'valor': ''}
+{'item': 'cep8_unicos', 'valor': 931499}
+{'item': 'cep5_unicos', 'valor': 24649}
+{'item': 'cep8_dup_interestadual_descartados', 'valor': 6}
+{'item': 'cep5_dup_interestadual_descartados', 'valor': 5}
+{'item': 'lat_min_cep8', 'valor': -33.68873}
+{'item': 'lat_max_cep8', 'valor': 4.668589}
+{'item': 'lon_min_cep8', 'valor': -72.926017}
+{'item': 'lon_max_cep8', 'valor': -32.413347}

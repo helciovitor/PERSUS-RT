@@ -1,0 +1,30 @@
+montando base...
+derivando geocodificaþÒo e fluxos...
+calculando Haversine em pares ·nicos...
+pares ·nicos: 414668
+gravando Parquets...
+{'item': 'linhas_mestra', 'valor': 1132463}
+{'item': 'linhas_limpa', 'valor': 1129599}
+{'item': 'pares_unicos_haversine', 'valor': 414668}
+{'item': 'pares_unicos_nulos', 'valor': 0}
+{'item': 'dist_nula_mestra', 'valor': 0}
+{'item': 'df_orig_normalizados', 'valor': 33}
+{'item': 'df_dest_normalizados', 'valor': 0}
+{'item': 'mun_sem_match', 'valor': 4}
+{'item': 'dist_fonte_geo_origem', 'valor': 'cep8=1055668; cep5=71350; Sede_municipal=5445'}
+{'item': 'dist_fonte_geo_destino', 'valor': 'cep8=1033490; cep5=72013; Sede_municipal=26960'}
+{'item': 'dist_fonte_cep_destino', 'valor': 'CNES_ST_2611=755442; v4_cep_radioterapia=347117; SEDE_MUNICIPAL=26960; CNES_ST_2212=1739; CNES_ST_2512=740; CNES_ST_2112=465'}
+{'item': 'dist_tipo_fluxo', 'valor': 'Intra-municipal=450166; Intra-regional=248803; Intra-macrorregional=239841; Inter-macrorregional (mesma UF)=167239; Interestadual=26410; NULL=4'}
+{'item': 'flag_cep_discordante_ou_outlier', 'valor': 2860}
+{'item': 'flag_cep_uf_divergente', 'valor': 664}
+{'item': 'flag_intra_mun_gt100km', 'valor': 1654}
+{'item': 'flag_outlier_gt2500km', 'valor': 583}
+{'item': 'flag_cep_nao_encontrado_orig', 'valor': 5445}
+{'item': 'flag_fallback_sede_origem', 'valor': 5445}
+{'item': 'flag_cep_nao_encontrado_dest', 'valor': 26960}
+{'item': 'flag_fallback_sede_dest', 'valor': 26960}
+{'item': 'flag_ficha_html_dest', 'valor': 26960}
+{'item': 'flag_destino_persus', 'valor': 365488}
+{'item': 'flag_destino_greenfield', 'valor': 14731}
+{'item': 'dist_mestra_n_media_mediana_p25_p75_p90_max', 'valor': '1132463 | 71.57 | 21.04 | 7.23 | 74.32 | 183.01 | 3788.72'}
+{'item': 'dist_limpa_n_media_mediana_p25_p75_p90_max', 'valor': '1129599 | 69.79 | 20.9 | 7.21 | 73.8 | 181.42 | 2495.04'}
