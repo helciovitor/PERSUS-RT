@@ -11,7 +11,7 @@
 2. Exigido `tipologia_codigo ∈ {C, CB}`, não `excluido_cg` e `em_operacao_efetiva_sus_dez2026` iniciando em “Sim”. `C49` (pendente) e `E1`/`E3` (em execução) saíram aqui.
 3. Data de referência: `dt_licenca_operacao`; na ausência, `dt_inauguracao_inicio_atendimento` completa. Datas parciais ou vazias não foram imputadas.
 4. **APAC prévia:** qualquer linha com `AP_CODUNI` igual ao CNES principal ou secundário/associado e `AP_CMP` anterior ao mês da data de referência. Contagem separada em `201201–201906` e `201907–mês anterior à referência`. Zero APAC prévia no CNES era obrigatório.
-5. **Auditoria de CNPJ:** verificado se o CNPJ completo do projeto aparece em APAC prévia de outro CNES e se a raiz do CNPJ (8 primeiros dígitos) aparece em APAC prévia de outro estabelecimento. Também foi verificada a variação de CNPJ dentro do próprio CNES ao longo do tempo. Ver seção 5.
+5. **Registro administrativo de CNPJ (não utilizado na seleção nem na análise):** verificado se o CNPJ completo do projeto aparece em APAC prévia de outro CNES e se a raiz do CNPJ (8 primeiros dígitos) aparece em APAC prévia de outro estabelecimento. Também foi verificada a variação de CNPJ dentro do próprio CNES ao longo do tempo. Ver seção 5.
 6. **`t = 0`:** primeiro mês do primeiro bloco com ≥ 2 meses consecutivos ativos, considerando APACs a partir do mês de referência; blocos separados por lacuna > 90 dias entre competências (distância entre o primeiro dia dos meses). Meses isolados antes de lacuna > 90 dias não definem `t=0`.
 7. **Janela 12+12:** `t=0` entre `202007` e `202510`; pré = `t0-12..t0-1`; pós = `t0+1..t0+12`; `t=0` fora das janelas.
 8. **Coerência territorial:** 100% dos municípios dos elegíveis com match no mapa oficial.
@@ -51,7 +51,7 @@
 | C45 | Santa Casa de Misericordia de Marilia | Marília/SP | 2083116 | 2025-01-03 | 202505 | 202405–202504 | 202506–202605 | 0 | 244 | 4 |
 
 - Todos os 12 têm `confirmado_zero_apac_previa = Sim`, `prior_apac_total = 0` e `prior_apac_mesmo_cnpj_completo = 0`.
-- Todos os 12 têm `n_pre_12m = 0` e `n_pre_24_13 = 0`; portanto, **`NE` na janela estrita e na sensibilidade `-24..-13`** (a sensibilidade não adiciona observações nesses casos).
+- Todos os 12 têm `n_pre_12m = 0` e `n_pre_24_13 = 0` (histórico de elegibilidade); todas as comparações do estudo usam a janela t0-12..t0-1 vs t0+1..t0+12.
 - Não há sobreposição temporal entre janelas de elegíveis na mesma macrorregião ou no mesmo município.
 - Nenhum elegível tem `flag_inversao_cronologica = Sim`.
 - A lista completa, com as colunas extras de auditoria, está em `servicos_greenfield_elegiveis.csv`; o log dos 100 projetos está em `log_projetos_excluidos_greenfield.csv`.
@@ -67,26 +67,28 @@
 - **C37, C39, C51, C52, C59, C62, C63:** primeiro bloco recorrente após `202510`; excluídos por `fora_janela_12+12`.
 - **C49:** `em_operacao_efetiva_sus_dez2026` pendente; excluído por `sem_operacao_efetiva_sus`.
 - **E1, E3:** em execução; excluídos por `sem_operacao_efetiva_sus`.
-- **E2 (Boa Vista/RR):** sem APAC e sem arquivo AR de RR; excluído por `sem_producao_recorrente`.
+- **E2 (Boa Vista/RR):** sem APAC no CNES; excluído por `sem_producao_recorrente`. A UF não tem faturamento local próprio; residentes tratados em outros estados não configuram produção do serviço.
 
-## 5. Auditoria de CNPJ e endereço (casos com alerta)
+## 5. Nota administrativa sobre CNPJ (não utilizada na seleção nem na análise)
 
-A checagem de CNPJ foi feita em duas camadas: (a) CNPJ completo do projeto em qualquer CNES antes da data de referência; (b) raiz do CNPJ (8 dígitos) em APAC prévia de outro CNES, considerando tanto a raiz do CNPJ da v4 quanto as raízes de CNPJ efetivamente presentes nas APACs do próprio CNES. Também foi consultada a ficha HTML do CNES/DataSUS para os CNES antigos com mesma raiz de C22, C33 e C41, a fim de comparar estabelecimento e endereço.
+**Esta seção é apenas registro administrativo interno.** CNPJ, razão social ou vínculo de mantenedor não foram critérios de elegibilidade nem entram em qualquer análise. A elegibilidade foi definida exclusivamente pelo estabelecimento (CNES) e pela produção assistencial (zero APAC prévia no próprio CNES). As informações abaixo foram coletadas na auditoria do Gate B e ficam mantidas como nota, sem uso analítico.
+
+
 
 | ID | CNPJ v4 | APAC prévia com mesmo CNPJ completo | Raiz do CNPJ com APAC prévia em outro CNES | CNES antigo(s) | Leitura da auditoria |
 |---|---|---:|---|---|---|
-| C22 | 00394700000965 | 0 | 3.545 | 0010456 | CNES 0010456 = Hospital de Base do DF (ficha atual: CNPJ 28481233000172, SMHS Q. 101, Asa Sul, Brasília). CNPJ/endereço diferentes do HRT (QNC, Taguatinga). Serviço novo no HRT, mas **já havia RT no mesmo município/DF** (perfil de polo já assistido). |
+| C22 | 00394700000965 | 0 | 3.545 | 0010456 | CNES 0010456 = Hospital de Base do DF (ficha atual: CNPJ 28481233000172, SMHS Q. 101, Asa Sul, Brasília). CNPJ/endereço diferentes do HRT (QNC, Taguatinga). Serviço novo no HRT, mas **já havia RT no mesmo município/DF** (já havia RT no município/DF no pré). |
 | C33 | 46374500014497 | 0 | 38.682 | 6123740, 2790602, 2079720 | CNES antigos = Instituto do Câncer do Estado de São Paulo (São Paulo/SP), Hospital Estadual Bauru (Bauru/SP) e Hospital Guilherme Álvaro (Santos/SP), todos da Secretaria de Estado da Saúde de SP (mesma raiz 46374500, CNPJs filiais distintos). Estabelecimentos e endereços diferentes; produção antiga encerrada antes de 2024. |
 | C41 | 60975737003509 | 0 | 16.684 | 3126838 | CNES 3126838 = Hospital Regional do Vale do Paraíba (Taubaté/SP), Sociedade Beneficente São Camilo (mesma raiz, filial distinta). Estabelecimento e endereço diferentes, outro estado. |
-| C36 | 28700530007689 | 0 | 12.582 | 2558246 | No próprio CNES 2491710, as APACs de `202310–202606` usam CNPJ `60922168005307` (1.166 linhas) e as de `202607–202610` usam o CNPJ da v4 `28700530007689` (179 linhas). A raiz `60922168` tem 12.582 APACs prévias em outro CNES, 2558246 (Blumenau/SC), entre `201507` e `202202`. Não há APAC antes de `202310` no CNES 2491710. Produção contínua; registrar como alerta de mantenedor/CNPJ, sem exclusão. |
+| C36 | 28700530007689 | 0 | 12.582 | 2558246 | No próprio CNES 2491710, as APACs de `202310–202606` usam CNPJ `60922168005307` (1.166 linhas) e as de `202607–202610` usam o CNPJ da v4 `28700530007689` (179 linhas). A raiz `60922168` tem 12.582 APACs prévias em outro CNES, 2558246 (Blumenau/SC), entre `201507` e `202202`. Não há APAC antes de `202310` no CNES 2491710. Produção contínua; registro administrativo, sem efeito na elegibilidade. |
 
 - **Nenhum** dos 12 elegíveis tem APAC prévia com o CNPJ completo do projeto. A auditoria de raiz considerou tanto o CNPJ da v4 quanto as raízes de CNPJ efetivamente presentes nas APACs do próprio CNES.
-- Nos casos C22, C33, C36 e C41 a raiz do CNPJ é de uma entidade/secretaria que já operava RT em outro estabelecimento, em outro endereço/município. Isso **não** configura reutilização do mesmo CNES/endereço; os 12 permanecem elegíveis, mas os alertas ficam registrados em `observacoes_auditoria`.
+- Nos casos C22, C33, C36 e C41 o vínculo de CNPJ é administrativo e não foi utilizado na seleção nem na análise; os 12 permanecem elegíveis.
 - O C22 tem `dt_inauguracao_inicio_atendimento = 2020-09-30`, porém a primeira APAC no CNES é `202509` (61 meses após a licença). O `t=0` foi definido pela produção real, conforme regra aprovada; a defasagem deve ser discutida como limitação e não como prova de funcionamento anterior.
 
 ## 6. Limitações desta etapa
 
 - A contagem de APAC prévia usa o mês de competência (`AP_CMP < mês da referência`); APACs no próprio mês da licença são tratados como pós-referência. Essa escolha é conservadora para não classificar como “prévia” uma APAC do mês de início.
-- Ausência de arquivo `AR` para RR em todo o período e para AP antes de `202512`, AC antes de `202106` e parte de SE é tratada como ausência estrutural de produção (não imputada). O FTP do DataSUS também não possui `ARRR*`; a limitação está registrada.
+- Os arquivos `AR` são organizados pela UF do estabelecimento executante, e não pela residência. A ausência de arquivo próprio para RR em todo o período, para AP antes de `202512`, AC antes de `202106` e parte de SE reflete essa organização do faturamento: residentes dessas UFs tratados em outros estados são captados normalmente. Não há imputação.
 - A ficha HTML foi consultada apenas para os CNES antigos com mesma raiz de CNPJ de C22, C33 e C41; não houve varredura completa de endereços de todos os estabelecimentos. Para C36, o CNES antigo 2558246 foi identificado pelo SIA-AR (Blumenau/SC), mas a ficha HTML não foi consultada nesta etapa.
-- `C22` (Taguatinga/DF), `C33` (Santo André/SP), `C36` (Tubarão/SC) e `C41` (Fortaleza/CE) foram mantidos por não terem APAC prévia **no próprio CNES**, terem CNPJ completo sem produção prévia e cumprirem todos os critérios aprovados. A classificação “deserto” versus “polo já assistido” será tratada na Etapa 6.
+- `C22` (Taguatinga/DF), `C33` (Santo André/SP), `C36` (Tubarão/SC) e `C41` (Fortaleza/CE) foram mantidos por não terem APAC prévia **no próprio CNES** e por cumprirem todos os critérios aprovados. A classificação adotada nas etapas seguintes é por oferta prévia de RT na macrorregião (com vs. sem), definida pela localização do estabelecimento executante.

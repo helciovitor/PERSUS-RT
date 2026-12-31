@@ -6,6 +6,8 @@
 **Última atualização:** 31/12/2026  
 **Modo:** Implementação (Gate A e Gate B aprovados; estatísticas finais executadas após o Gate B)
 
+> **Nota de revisão (31/12/2026):** após o Gate B, todas as comparações passaram a usar apenas a janela `-12..-1` (a sensibilidade `-24..-13` foi retirada do script estatístico e dos entregáveis); a cobertura SIA-AR foi reinterpretada como organização do faturamento pela UF de execução (27 UFs de residência, 26 de execução; sem imputação); `202610` é a última competência publicada e `202611/202612` ainda não estavam disponíveis; CNPJ/mantenedor ficou apenas como nota administrativa interna. A classificação dos serviços passou a ser binária por oferta prévia de RT na macrorregião (com vs. sem), gerada por `src/s13_analise_grupos_figuras.py`, e o artigo em PDF por `src/s14_artigo_pdf.py`.
+
 ---
 
 ## 1. Contexto científico e decisões já aprovadas

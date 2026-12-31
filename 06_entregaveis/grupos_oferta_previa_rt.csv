@@ -1,0 +1,13 @@
+﻿id_projeto_persus,municipio,uf,t0,com_rt_previa_macro,grupo_rt_previa_macro,oferta_rt_municipio_pre,oferta_rt_regiao_pre,oferta_rt_macro_pre,apac_oferta_macro_pre,n_pre_macro_12m,n_destinos_residentes_pre,populacao_macro,taxa_pre_100k_macro
+C21,Braganca Paulista,SP,202203,True,Com RT prévia na macrorregião,0,0,1,815,969,15,1337351.0,72.45666993930539
+C22,Brasilia (Taguatinga),DF,202509,True,Com RT prévia na macrorregião,2,2,2,1033,857,5,2817381.0,30.418321128736228
+C24,Itajai,SC,202202,False,Sem RT prévia na macrorregião,0,0,0,0,74,3,810890.0,9.1257753826043
+C31,Rondonopolis,MT,202505,False,Sem RT prévia na macrorregião,0,0,0,0,132,5,569886.0,23.16252724229056
+C33,Santo Andre,SP,202404,True,Com RT prévia na macrorregião,1,2,2,801,1139,13,2696530.0,42.23947072719384
+C35,Mogi Guacu,SP,202310,True,Com RT prévia na macrorregião,0,0,4,2810,3012,24,4094934.0,73.55429904364759
+C36,Tubarao,SC,202310,True,Com RT prévia na macrorregião,0,0,1,900,963,3,1050550.0,91.66627004902195
+C38,Bage,RS,202308,True,Com RT prévia na macrorregião,0,0,3,1049,1142,7,1000182.0,114.17921938207246
+C40,Joacaba,SC,202410,False,Sem RT prévia na macrorregião,0,0,0,0,125,7,635924.0,19.65643693271523
+C41,Fortaleza,CE,202408,True,Com RT prévia na macrorregião,2,2,2,5656,4730,4,4553473.0,103.87675517127256
+C43,Jacarei,SP,202507,True,Com RT prévia na macrorregião,0,1,3,2389,2585,17,2505723.0,103.16383734355314
+C45,Marilia,SP,202505,True,Com RT prévia na macrorregião,1,1,2,1174,1526,14,1104009.0,138.22351085906

@@ -33,3 +33,5 @@ tzdata==2026.6
 urllib3==2.8.1
 wheel==0.48.0
 wrapt==2.5.2
+pymupdf==2.3
+reportlab==5.2.0

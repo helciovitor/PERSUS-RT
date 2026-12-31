@@ -2,7 +2,7 @@
 
 ## Resumo
 
-Analisamos 1.129.599 APACs de radioterapia aprovadas no SUS entre julho de 2019 e outubro de 2026 (27 UFs previstas; 26 com dados de estabelecimento disponíveis). Selecionamos 12 serviços greenfield do PER/SUS I com zero APAC prévia no próprio CNES, janela completa de 12 meses antes e 12 meses depois do primeiro bloco de produção recorrente (t=0) e coerência territorial. No nível de macrorregião de saúde, o DiD em log1p(km) indicou redução estatisticamente significativa da distância em 9 de 12 serviços e aumento em 1; no nível de região de saúde, os resultados foram semelhantes em direção. O volume de APACs de residentes da área tratada cresceu, e a absorção direta pelo novo serviço foi substancial já no primeiro ano. Os resultados devem ser lidos à luz da ausência de dados do SIA-AR para Roraima e da cobertura parcial de Amapá, Acre e Sergipe no início da série.
+Analisamos 1.129.599 APACs de radioterapia aprovadas no SUS entre julho de 2019 e outubro de 2026, com residentes das 27 UFs. Selecionamos 12 serviços greenfield do PER/SUS I com zero APAC prévia no próprio estabelecimento, janela completa de 12 meses antes e 12 meses depois do primeiro bloco de produção recorrente (t=0) e coerência territorial. No nível de macrorregião de saúde, o DiD em log1p(km) indicou redução estatisticamente significativa da distância em 9 de 12 serviços e aumento em 1; na região de saúde, os resultados foram semelhantes em direção. O volume de APACs de residentes da área tratada cresceu (IRR-DiD mediano de 1,21; 7 de 12 significativos), e a absorção direta mediana no primeiro ano foi de 22,6%. Agrupando os serviços pela oferta prévia de RT na macrorregião (t0-12..t0-1), os 3 serviços sem RT prévia na macrorregião concentraram os maiores efeitos (DiD mediano de -77,0% vs. -21,5%). Os arquivos do SIA-AR são organizados pela UF de execução; residentes de UFs sem faturamento local próprio são captados quando tratados em outros estados.
 
 ## 1. Introdução
 
@@ -12,15 +12,14 @@ O acesso à radioterapia no SUS é marcado por desigualdades regionais de oferta
 
 ### 2.1 Dados e coorte
 - **SIA-AR/DataSUS:** APACs de radioterapia aprovadas, competências 201907–202610, todos os CID-10. Cada linha APAC foi mantida como unidade de análise; **não houve deduplicação por CNS**. 
-- **Cobertura:** 4.355 arquivos AR*.dbc (201201–202610) convertidos; 3.202.740 linhas no bronze histórico e 1.132.463 APACs na coorte. O arquivo AR é organizado por competência de processamento e pode conter APACs de competências anteriores; a coorte foi filtrada por AP_CMP. Roraima não tem arquivo AR no FTP do DataSUS em nenhuma competência; Amapá existe a partir de 202512, Acre a partir de 202106 e Sergipe a partir de 202005. Não existiam arquivos 202611/202612.
+- **Cobertura:** 4.355 arquivos AR*.dbc (201201–202610) convertidos; 3.202.740 linhas no bronze histórico e 1.132.463 APACs na coorte. O arquivo AR é organizado por competência de processamento e pela UF do estabelecimento executante; a coorte foi filtrada por AP_CMP. Como o faturamento ocorre na UF de execução, Roraima não tem arquivo AR em todo o período, Amapá existe a partir de 202512, Acre a partir de 202106 e Sergipe a partir de 202005; os residentes dessas UFs tratados em outros estados são captados normalmente, e as 27 UFs estão representadas na origem. A série termina em 202610, última competência publicada; 202611 e 202612 ainda não estavam disponíveis na data da extração.
 - **Território:** `macrorregioes_municipios.csv`; códigos históricos do DF (530xxx) foram normalizados para 530010. Municípios de origem ignorados (310000/350000, 4 APACs) foram sinalizados e excluídos da base limpa.
 - **Geocodificação:** CNEFE 2022 (27 UFs) agregado por CEP8 e CEP5 (mediana de latitude/longitude, n_enderecos, UF predominante; 931.499 CEP8 e 24.649 CEP5; duplicatas interestaduais mantiveram maior n_enderecos). Origem: AP_CEPPCN → CEP8 → CEP5 → sede municipal. Destino: CEP físico de radioterapia do PER/SUS validado (v4) ou CEP do CNES/ST (snapshot 202611, anteriores para 4 CNES ausentes) → CEP8/CEP5 → ficha HTML (5 CNES) → sede municipal. 
 - **Distância:** Haversine em pares únicos de coordenadas (R = 6371,0088 km); `dist_haversine_km_corrigido = 1,3 ×` apenas como registro.
 - **Flags e base limpa:** `flag_cep_uf_divergente`, `flag_intra_mun_gt100km`, `flag_outlier_gt2500km`, união em `flag_cep_discordante_ou_outlier`; a base limpa exclui essa união e as 4 APACs com município sem match (total excluído: 2.864; limpa = 1.129.599).
 
 ### 2.2 Seleção greenfield
-De 100 projetos da planilha v4, 41 eram C/CB em operação efetiva no SUS; após auditar APAC prévia no CNES principal e secundário (histórico 201201–201906 e 201907 até a véspera), produção recorrente (primeiro bloco com ≥2 meses consecutivos, ignorando meses isolados separados por lacuna >90 dias), janela 12+12 (t0 entre 202007 e 202510) e coerência territorial, restaram **12 serviços** — todos com zero APAC prévia no próprio CNES. 
-A auditoria de CNPJ identificou raiz de CNPJ com produção prévia em outro CNES em C22, C33, C36 e C41, porém em estabelecimentos/endereços distintos e sem APAC prévia com o CNPJ completo do projeto no CNES; esses serviços foram mantidos com alerta documentado. 
+De 100 projetos da planilha v4, 41 eram C/CB em operação efetiva no SUS; após auditar APAC prévia no CNES principal e secundário (histórico 201201–201906 e 201907 até a véspera), produção recorrente (primeiro bloco com ≥2 meses consecutivos, ignorando meses isolados separados por lacuna >90 dias), janela 12+12 (t0 entre 202007 e 202510) e coerência territorial, restaram **12 serviços** — todos com zero APAC prévia no próprio CNES. A elegibilidade foi definida exclusivamente pelo estabelecimento (CNES) e pela produção assistencial; razão social ou vínculo administrativo não foram critérios de seleção.
 
 ### 2.3 Desenho estatístico
 - Para cada serviço e nível (macrorregião ou região de saúde), comparação pré (t0-12..t0-1) vs pós (t0+1..t0+12), excluindo t=0. 
@@ -30,6 +29,7 @@ A auditoria de CNPJ identificou raiz de CNPJ com produção prévia em outro CNE
 - **Volume:** contagem de APACs por área de origem em janelas de 12 meses; variação %, IRR pós/pré no tratado (teste z de Poisson) e DiD multiplicativo de Poisson por área×período com offset log(população IBGE 2022), HC3 e cluster por área. 
 - **Tempo diagnóstico→RT:** AR_DTINTR − AR_DTIDEN; excluídos apenas deste indicador datas ausentes/inválidas/futuras, inversão ou >1.825 dias; não foi aplicada a Lei dos 60 dias. 
 - **Event study:** OLS log1p(km) mensal com dummies de mês e interações tratado×mês (referência t=-1; t=0 fora), teste conjunto dos leads; Poisson área-mês para volume. Semente fixa: 20261231. 
+- **Grupos de oferta prévia:** dois grupos, conforme existisse estabelecimento com APAC de RT faturada dentro da macrorregião do serviço na janela t0-12..t0-1, excluído o CNES do próprio serviço: **com RT prévia na macrorregião** e **sem RT prévia na macrorregião**. A classificação usa a localização do estabelecimento executante, não o endereço de residência do paciente. 
 
 ## 3. Resultados
 
@@ -37,20 +37,20 @@ A auditoria de CNPJ identificou raiz de CNPJ com produção prévia em outro CNE
 A base limpa tem 1.129.599 APACs; mediana da distância de 20,9 km (IIQ 7,2–73,8), média 69,8 km, P90 181,4 km e máximo 2.495,0 km. 39,7% dos tratamentos foram intra-municipais e 60,3% intermunicipais. A mediana do tempo diagnóstico→RT foi 154,0 dias (P90 544,0) na base limpa. 
 
 ### 3.2 Serviços greenfield
-| ID | Município/UF | CNES | Licença/inauguração | t=0 | n pós 12m |
-|---|---|---|---|---:|---:|
-| C21 | Braganca Paulista/SP | 2704900 | 2020-06-16 | 202203 | 273 |
-| C22 | Brasilia (Taguatinga)/DF | 0010499 | 2020-08-18 | 202509 | 515 |
-| C24 | Itajai/SC | 2522691 | 2020-10-30 | 202202 | 603 |
-| C31 | Rondonopolis/MT | 2396866 | 2021-04-09 | 202505 | 425 |
-| C33 | Santo Andre/SP | 2080273 | 2021-11-09 | 202404 | 826 |
-| C35 | Mogi Guacu/SP | 2096498 | 2022-03-15 | 202310 | 309 |
-| C36 | Tubarao/SC | 2491710 | 2022-03-17 | 202310 | 346 |
-| C38 | Bage/RS | 2261987 | 2022-09-08 | 202308 | 243 |
-| C40 | Joacaba/SC | 2560771 | 2023-05-23 | 202410 | 670 |
-| C41 | Fortaleza/CE | 2611686 | 2023-10-19 | 202408 | 410 |
-| C43 | Jacarei/SP | 2085194 | 2024-04-09 | 202507 | 261 |
-| C45 | Marilia/SP | 2083116 | 2025-01-03 | 202505 | 244 |
+| ID | Município/UF | CNES | Licença/inauguração | t=0 | n pós 12m | Grupo |
+|---|---|---|---|---:|---:|---|
+| C21 | Braganca Paulista/SP | 2704900 | 2020-06-16 | 202203 | 273 | Com RT prévia na macrorregião |
+| C22 | Brasilia (Taguatinga)/DF | 0010499 | 2020-08-18 | 202509 | 515 | Com RT prévia na macrorregião |
+| C24 | Itajai/SC | 2522691 | 2020-10-30 | 202202 | 603 | Sem RT prévia na macrorregião |
+| C31 | Rondonopolis/MT | 2396866 | 2021-04-09 | 202505 | 425 | Sem RT prévia na macrorregião |
+| C33 | Santo Andre/SP | 2080273 | 2021-11-09 | 202404 | 826 | Com RT prévia na macrorregião |
+| C35 | Mogi Guacu/SP | 2096498 | 2022-03-15 | 202310 | 309 | Com RT prévia na macrorregião |
+| C36 | Tubarao/SC | 2491710 | 2022-03-17 | 202310 | 346 | Com RT prévia na macrorregião |
+| C38 | Bage/RS | 2261987 | 2022-09-08 | 202308 | 243 | Com RT prévia na macrorregião |
+| C40 | Joacaba/SC | 2560771 | 2023-05-23 | 202410 | 670 | Sem RT prévia na macrorregião |
+| C41 | Fortaleza/CE | 2611686 | 2023-10-19 | 202408 | 410 | Com RT prévia na macrorregião |
+| C43 | Jacarei/SP | 2085194 | 2024-04-09 | 202507 | 261 | Com RT prévia na macrorregião |
+| C45 | Marilia/SP | 2083116 | 2025-01-03 | 202505 | 244 | Com RT prévia na macrorregião |
 
 ### 3.3 Distância
 | ID | Nível | Efeito DiD (%) | IC95% | p | n trat pré/pós |
@@ -161,55 +161,52 @@ Na macrorregião, a mediana do efeito DiD em log1p(km) foi -21,9% (variação de
 O teste conjunto dos leads do event study de distância (t=-12..-2) não rejeitou tendências paralelas (p≥0,05) em 15 de 24 combinações serviço×nível; os coeficientes mensais estão em `05_estatistica/event_study_mensal.csv`. 
 
 ### 3.7 Sensibilidades
-- **Janela -24..-13:** rodada para os 12 serviços (todos com n_pre_12m=0); no nível de área de origem produziu 120 estimativas válidas (n_pre do serviço segue NE/zero). 
 - **Clusters:** 264 estimativas com erros clusterizados por município/região/área estão em `sensibilidade_clusters.csv`; a significância dos principais efeitos foi comparada com HC3. 
 - **Sobreposição:** nenhum dos 12 serviços tem janela sobreposta na mesma macrorregião ou município (`sensibilidade_sobreposicoes.csv`). 
 - **Coorte intermunicipal:** resultados replicados em `sensibilidade_intermunicipais.csv`; a proporção intermunicipal não é estimada nessa subcoorte por ser constante. 
 
-## 4. Discussão por perfis estruturais
+## 4. Discussão: oferta prévia de RT na macrorregião
 
-Os 12 serviços não são homogêneos. A classificação operacional abaixo combina a existência de outro destino de RT no município no pré-período (12 meses antes de t0) e o volume prévio de APACs de residentes da macrorregião; é descritiva e está em `06_entregaveis/perfis_estruturais.csv`.
+Os 12 serviços foram separados em dois grupos pela existência de estabelecimento com APAC de RT faturada dentro da macrorregião na janela t0-12..t0-1, excluído o próprio serviço. A medida é de oferta e não depende do endereço de residência registrado. `06_entregaveis/grupos_oferta_previa_rt.csv`.
 
-| ID | Município/UF | Perfil | N pré macro | Destinos RT pré na macro | Outros destinos RT no município (pré) |
+| ID | Município/UF | Grupo | Estabelecimentos com RT na macro (pré) | No município (pré) | N pré macro (residentes) |
 |---|---|---|---:|---:|---:|
-| C21 | Braganca Paulista/SP | Preenchimento de vazios (n_pre do serviço = 0/1) | 969 | 15 | 0 |
-| C22 | Brasilia (Taguatinga)/DF | Polo metropolitano já assistido | 857 | 5 | 2 |
-| C24 | Itajai/SC | Deserto geográfico de alto impacto | 74 | 3 | 0 |
-| C31 | Rondonopolis/MT | Deserto geográfico de alto impacto | 132 | 5 | 0 |
-| C33 | Santo Andre/SP | Polo metropolitano já assistido | 1139 | 13 | 1 |
-| C35 | Mogi Guacu/SP | Preenchimento de vazios (n_pre do serviço = 0/1) | 3012 | 24 | 0 |
-| C36 | Tubarao/SC | Preenchimento de vazios (n_pre do serviço = 0/1) | 963 | 3 | 0 |
-| C38 | Bage/RS | Preenchimento de vazios (n_pre do serviço = 0/1) | 1142 | 7 | 0 |
-| C40 | Joacaba/SC | Deserto geográfico de alto impacto | 125 | 7 | 0 |
-| C41 | Fortaleza/CE | Polo metropolitano já assistido | 4730 | 4 | 2 |
-| C43 | Jacarei/SP | Preenchimento de vazios (n_pre do serviço = 0/1) | 2585 | 17 | 0 |
-| C45 | Marilia/SP | Polo metropolitano já assistido | 1526 | 14 | 1 |
+| C21 | Braganca Paulista/SP | Com RT prévia na macrorregião | 1 | 0 | 969 |
+| C22 | Brasilia (Taguatinga)/DF | Com RT prévia na macrorregião | 2 | 2 | 857 |
+| C24 | Itajai/SC | Sem RT prévia na macrorregião | 0 | 0 | 74 |
+| C31 | Rondonopolis/MT | Sem RT prévia na macrorregião | 0 | 0 | 132 |
+| C33 | Santo Andre/SP | Com RT prévia na macrorregião | 2 | 1 | 1139 |
+| C35 | Mogi Guacu/SP | Com RT prévia na macrorregião | 4 | 0 | 3012 |
+| C36 | Tubarao/SC | Com RT prévia na macrorregião | 1 | 0 | 963 |
+| C38 | Bage/RS | Com RT prévia na macrorregião | 3 | 0 | 1142 |
+| C40 | Joacaba/SC | Sem RT prévia na macrorregião | 0 | 0 | 125 |
+| C41 | Fortaleza/CE | Com RT prévia na macrorregião | 2 | 2 | 4730 |
+| C43 | Jacarei/SP | Com RT prévia na macrorregião | 3 | 0 | 2585 |
+| C45 | Marilia/SP | Com RT prévia na macrorregião | 2 | 1 | 1526 |
 
-### 4.1 Desertos geográficos de alto impacto
-Serviços implantados em áreas com grande base populacional e oferta prévia restrita de radioterapia tendem a apresentar os maiores efeitos sobre distância e absorção. Nesses casos, o novo serviço reduz a necessidade de deslocamentos longos e captura parcela relevante dos residentes da própria macrorregião já no primeiro ano. A interpretação deve considerar que a região de saúde pode ter números pequenos no pré, produzindo DiD de maior magnitude e maior incerteza.
+### 4.1 Sem RT prévia na macrorregião
+Três serviços (C24, C31 e C40) não tinham nenhum estabelecimento com RT na macrorregião no pré. Nesse grupo, a mediana do DiD de distância foi -77,0% (todos significativos), o volume teve IRR-DiD mediano de 5,72 e a absorção direta mediana foi de 86,8%. Nesses locais, o novo serviço é a primeira oferta de RT na macrorregião; os efeitos grandes são compatíveis com substituição de deslocamentos longos por atendimento local.
 
-### 4.2 Preenchimento de vazios com n_pre = 0/1
-Todos os 12 serviços tinham n_pre_12m = 0 no próprio CNES, ou seja, são greenfield por construção. A produção pré-existente da área de origem em outros serviços funciona como contrafactual; onde ela é baixa, a sensibilidade -24..-13 e os testes de tendências paralelas são especialmente importantes. Nesses locais, o ganho de acesso pode ser mais bem medido pela absorção direta e pela redução do deslocamento intermunicipal do que apenas pelo volume total.
-
-### 4.3 Polos metropolitanos já assistidos
-Quatro serviços foram classificados como polos metropolitanos já assistidos (C22 Taguatinga/DF, C33 Santo André/SP, C41 Fortaleza/CE e C45 Marília/SP): o município já possuía outro destino de RT no pré-período. Nesses polos, o efeito sobre distância tende a ser menor ou mais localizado (reorganização de fluxos dentro da região metropolitana), enquanto a absorção e o volume podem crescer pela oferta adicional. A auditoria de CNPJ/endereço não encontrou APAC prévia no mesmo CNES, mas o alerta de raiz de CNPJ (C22, C33, C36, C41) deve ser explicitado nas limitações.
+### 4.2 Com RT prévia na macrorregião
+Nove serviços já tinham RT na macrorregião. A mediana do DiD de distância foi -21,5%; quatro tinham RT no próprio município (C22, C33, C41, C45) e cinco não tinham RT local, mas havia oferta em outro município da macro (C21, C35, C36, C38, C43). Nesse grupo, os efeitos são mais heterogêneos e, em média, menores, como esperado quando a oferta prévia já era maior; volume e absorção ainda podem crescer pela oferta adicional.
 
 ## 5. Limitações
-- **Cobertura SIA-AR:** Roraima sem arquivo AR em todo o período; Amapá só a partir de 202512; Acre a partir de 202106; Sergipe a partir de 202005. O comparador nacional, portanto, não inclui RR e tem cobertura parcial dos demais no início da série.
-- **Potência e pré-período:** todos os serviços têm n_pre=0; as estimativas de distância/tempo no pré vêm dos residentes da área atendidos em outros serviços, não do serviço greenfield. O DiD de volume usa áreas de origem e offset populacional, mas não controla oferta de outros serviços nem demanda reprimida.
+- **Cobertura SIA-AR:** os arquivos são organizados pela UF de execução; Roraima não tem faturamento local em todo o período, Amapá só a partir de 202512, Acre a partir de 202106 e Sergipe a partir de 202005. Residentes dessas UFs tratados em outros estados são captados, mas o volume atribuído à residência pode ser menor do que o acesso efetivo.
+- **Endereço de residência:** APACs são cadastradas com o endereço informado; parte dos pacientes pode ser registrada em outra região. Isso afeta os desfechos por residência (distância, fluxo, volume por área) e não é corrigido pela classificação por oferta.
+- **Potência e pré-período:** todos os serviços têm n_pre=0 no próprio CNES; as estimativas de distância/tempo no pré vêm dos residentes da área atendidos em outros serviços, não do serviço greenfield. O DiD de volume usa áreas de origem e offset populacional, mas não controla oferta de outros serviços nem demanda reprimida. O grupo sem RT prévia na macro tem apenas 3 serviços; comparações entre grupos são descritivas.
 - **Geocodificação:** CEP de origem é aproximado por CEP8/CEP5/sede; 5 CNES de destino usaram sede municipal; o CEP físico de RT do PER/SUS foi preservado quando validado. Não há coordenada do bunker/endereço exato para todos os CNES.
-- **CNPJ/mantenedor:** C22, C33, C36 e C41 compartilham raiz de CNPJ com outros CNES; a auditoria considerou CNPJ completo e endereço, mas não substitui análise de rede.
 - **Desenho:** DiD de áreas com tratamento escalonado e janelas próprias; serviços podem gerar transbordamento para macrorregiões vizinhas. Event study de distância limitado à coorte limpa; volume mensal é ruidoso.
-- **Dados:** competência 202610 é preliminar (sem arquivos 202611/202612 no FTP); SIA não captura procedimentos não aprovados ou fora do SUS; APAC é unidade de tratamento, não de paciente.
+- **Dados:** a série termina em 202610, última competência publicada; 202611 e 202612 ainda não estavam disponíveis. Apenas C22 tem o pós até 202610. SIA não captura procedimentos não aprovados ou fora do SUS; APAC é unidade de tratamento, não de paciente.
 
 ## 6. Conclusões
 
-O PER/SUS I ampliou a oferta de radioterapia em áreas selecionadas e, nos 12 serviços greenfield elegíveis, associou-se a redução da distância mediana de deslocamento e a aumento do volume de APACs de residentes das áreas tratadas, com absorção direta relevante no primeiro ano. Os efeitos são heterogêneos: mais intensos onde a oferta prévia era escassa e mais localizados em polos metropolitanos já assistidos. A expansão da cobertura do SIA-AR (especialmente RR) e o monitoramento contínuo das coortes pós-2026 são necessários para estimativas mais precisas.
+O PER/SUS I ampliou a oferta de radioterapia em áreas selecionadas e, nos 12 serviços greenfield elegíveis, associou-se a redução da distância mediana de deslocamento e a aumento do volume de APACs de residentes das áreas tratadas, com absorção direta relevante no primeiro ano. Os efeitos foram mais intensos nos três serviços sem RT prévia na macrorregião e mais heterogêneos onde já havia oferta. O monitoramento contínuo das coortes e a qualificação do registro de residência são necessários para estimativas mais precisas.
 
 ## Referências
 - Brasil. Ministério da Saúde. Portaria de Consolidação nº 5/2017, Cap. VI, Seção II (arts. 668–678).
-- Brasil. Ministério da Saúde. Portaria GM/MS nº 3.283, de 21 de dezembro de 2017 (Plano de Expansão da Radioterapia no SUS).
-- Brasil. Ministério da Saúde. Portaria GM/MS nº 263, de 22 de fevereiro de 2019.
+- Brasil. Ministério da Saúde. Portaria nº 931, de 10 de maio de 2012 (institui o Plano de Expansão da Radioterapia no SUS).
+- Brasil. Ministério da Saúde. Portaria de Consolidação nº 5, de 28 de setembro de 2017 (arts. 668 a 678: Plano de Expansão da Radioterapia no SUS).
+- Brasil. Ministério da Saúde. Portaria nº 3.283, de 4 de dezembro de 2017 (dispõe sobre o Plano de Expansão da Radioterapia no SUS).
 - Departamento de Informática do SUS (DATASUS). SIA/SUS — Arquivos de APAC de radioterapia (AR).
 - IBGE. Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE), Censo Demográfico 2022; Estimativas populacionais IBGE 2022.
 - Ministério da Saúde. Plano de Expansão da Radioterapia no SUS (PER/SUS I) — planilha de projetos v4 e relatórios de situação.

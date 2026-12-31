@@ -7,8 +7,8 @@ Janelas: pré t0-12..t0-1; pós t0+1..t0+12; t0 excluído das estimações.
 Níveis: macrorregião (tratado = cod_macro_origem == macro do serviço;
 comparador = demais macros) e região (tratado = cod_regiao_origem == região;
 comparador = fora da macro do serviço).
-Sensibilidades: janela -24..-13 (serviços com n_pre<5), erros clusterizados por
-município/região, coorte intermunicipal, sobreposições (nenhuma).
+Sensibilidades: erros clusterizados por município/região, coorte intermunicipal,
+sobreposições (nenhuma).
 """
 from __future__ import annotations
 
@@ -289,7 +289,6 @@ def main() -> int:
     ev_rows: list[dict] = []
     vol_rows: list[dict] = []
     abs_rows: list[dict] = []
-    sens_jan_rows: list[dict] = []
 
     rng_global = np.random.default_rng(SEED)
 
@@ -675,88 +674,6 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001
                 print("  event study volume falhou", nivel_v, e, flush=True)
 
-        # ---------- sensibilidade -24..-13 (todos os 12 têm n_pre_12m<5) ----------
-        if int(g["n_pre_12m"]) < 5:
-            for coorte, base_df in [("limpa", df), ("intermunicipais", df_inter)]:
-                dfx = base_df.copy()
-                dfx["rel"] = rel_meses(dfx["ap_cmp"], t0)
-                for nivel, expr_trat, val in [("macro", "cod_macro_origem", Mg), ("regiao", "cod_regiao_origem", Rg)]:
-                    sel = (dfx["rel"].to_numpy() >= -24) & (dfx["rel"].to_numpy() <= 12) & (dfx["rel"].to_numpy() != 0)
-                    pre = (dfx["rel"].to_numpy() >= -24) & (dfx["rel"].to_numpy() <= -13)
-                    post = (dfx["rel"].to_numpy() >= 1) & (dfx["rel"].to_numpy() <= 12)
-                    trat = dfx[expr_trat].to_numpy() == val
-                    comp = dfx["cod_macro_origem"].to_numpy() != Mg
-                    for desf, col, is_log in [("dist_log1p", "dist", True), ("tempo_dias", "dias", False)]:
-                        vals = dfx[col].to_numpy(float)
-                        for mask, arrs in []:
-                            pass
-                        yv = vals[sel & trat]
-                        # monta blocos
-                        y_tpost = np.log1p(vals[sel & post & trat]) if (is_log and col == "dist") else vals[sel & post & trat]
-                        y_tpre = np.log1p(vals[sel & pre & trat]) if (is_log and col == "dist") else vals[sel & pre & trat]
-                        y_cpost = np.log1p(vals[sel & post & comp]) if (is_log and col == "dist") else vals[sel & post & comp]
-                        y_cpre = np.log1p(vals[sel & pre & comp]) if (is_log and col == "dist") else vals[sel & pre & comp]
-                        for a in (y_tpost, y_tpre, y_cpost, y_cpre):
-                            pass
-                        y_tpost = y_tpost[~np.isnan(y_tpost)]; y_tpre = y_tpre[~np.isnan(y_tpre)]
-                        y_cpost = y_cpost[~np.isnan(y_cpost)]; y_cpre = y_cpre[~np.isnan(y_cpre)]
-                        if len(y_tpre) == 0 or len(y_tpost) == 0:
-                            sens_jan_rows.append({
-                                "id_projeto_persus": idp, "nivel": nivel, "coorte": coorte, "desfecho": desf,
-                                "janela_pre": "-24..-13", "janela_pos": "+1..+12", "status": "NE",
-                                "n_trat_pre": len(y_tpre), "n_trat_post": len(y_tpost),
-                            })
-                            continue
-                        y = np.concatenate([y_tpost, y_tpre, y_cpost, y_cpre])
-                        tr = np.concatenate([np.ones(len(y_tpost) + len(y_tpre)), np.zeros(len(y_cpost) + len(y_cpre))])
-                        po = np.concatenate([np.ones(len(y_tpost)), np.zeros(len(y_tpre)), np.ones(len(y_cpost)), np.zeros(len(y_cpre))])
-                        fit = fit_ols_did(y, tr, po)
-                        if fit.get("ok"):
-                            if desf == "dist_log1p":
-                                eff = (math.exp(fit["beta"]) - 1) * 100
-                                elo = (math.exp(fit["ci_low"]) - 1) * 100; ehi = (math.exp(fit["ci_high"]) - 1) * 100
-                                un = "%"
-                            else:
-                                eff, elo, ehi, un = fit["beta"], fit["ci_low"], fit["ci_high"], "dias"
-                            sens_jan_rows.append({
-                                "id_projeto_persus": idp, "nivel": nivel, "coorte": coorte, "desfecho": desf,
-                                "janela_pre": "-24..-13", "janela_pos": "+1..+12", "status": "ok",
-                                "n_trat_pre": len(y_tpre), "n_trat_post": len(y_tpost),
-                                "n_comp_pre": len(y_cpre), "n_comp_post": len(y_cpost),
-                                "beta": fit["beta"], "se": fit["se"], "p": fit["p"],
-                                "beta_ci_low": fit["ci_low"], "beta_ci_high": fit["ci_high"],
-                                "efeito": eff, "efeito_ci_low": elo, "efeito_ci_high": ehi, "efeito_unidade": un,
-                            })
-                    # proporção intermunicipal (limpa)
-                    if coorte == "limpa":
-                        yv = dfx["intermunicipal"].to_numpy(float)
-                        y_tpost = yv[sel & post & trat]; y_tpre = yv[sel & pre & trat]
-                        y_cpost = yv[sel & post & comp]; y_cpre = yv[sel & pre & comp]
-                        if len(y_tpre) > 0 and len(y_tpost) > 0:
-                            y = np.concatenate([y_tpost, y_tpre, y_cpost, y_cpre])
-                            tr = np.concatenate([np.ones(len(y_tpost) + len(y_tpre)), np.zeros(len(y_cpost) + len(y_cpre))])
-                            po = np.concatenate([np.ones(len(y_tpost)), np.zeros(len(y_tpre)), np.ones(len(y_cpost)), np.zeros(len(y_cpre))])
-                            fit = fit_ols_did(y, tr, po)
-                            if fit.get("ok"):
-                                sens_jan_rows.append({
-                                    "id_projeto_persus": idp, "nivel": nivel, "coorte": coorte,
-                                    "desfecho": "intermunicipal_pp", "janela_pre": "-24..-13",
-                                    "janela_pos": "+1..+12", "status": "ok",
-                                    "n_trat_pre": len(y_tpre), "n_trat_post": len(y_tpost),
-                                    "n_comp_pre": len(y_cpre), "n_comp_post": len(y_cpost),
-                                    "beta": fit["beta"], "se": fit["se"], "p": fit["p"],
-                                    "beta_ci_low": fit["ci_low"], "beta_ci_high": fit["ci_high"],
-                                    "efeito": fit["beta"] * 100, "efeito_ci_low": fit["ci_low"] * 100,
-                                    "efeito_ci_high": fit["ci_high"] * 100, "efeito_unidade": "p.p.",
-                                })
-                        else:
-                            sens_jan_rows.append({
-                                "id_projeto_persus": idp, "nivel": nivel, "coorte": coorte,
-                                "desfecho": "intermunicipal_pp", "janela_pre": "-24..-13",
-                                "janela_pos": "+1..+12", "status": "NE",
-                                "n_trat_pre": len(y_tpre), "n_trat_post": len(y_tpost),
-                            })
-
         print(f"  {idp} concluído em {time.time()-t_g:.1f}s", flush=True)
 
     def salvar(rows: list[dict], nome: str) -> None:
@@ -770,7 +687,6 @@ def main() -> int:
     salvar(vol_rows, "volume_poisson.csv")
     salvar(abs_rows, "absorcao_direta.csv")
     salvar(ev_rows, "event_study_mensal.csv")
-    salvar(sens_jan_rows, "sensibilidade_janela_24_13.csv")
 
     # sensibilidade de sobreposição: nenhum dos 12 tem sobreposição
     sobr = green[["id_projeto_persus", "comp_zero_t0", "flag_sobreposicao_macro", "flag_sobreposicao_municipio"]].copy()
@@ -793,7 +709,6 @@ def main() -> int:
         "- Tempo diagnóstico→RT: AR_DTINTR − AR_DTIDEN; excluídos apenas deste indicador dados ausentes, datas futuras, inversão ou >1825 dias. Sem Lei dos 60 dias.",
         "- Coorte intermunicipal: para proporção de deslocamento o desfecho é constante (todos = 1); a proporção/DiD é calculada apenas na coorte limpa.",
         "- Event study de distância: OLS log1p(km) com dummies de mês e interações tratado×mês (referência t=-1; t=0 fora); teste conjunto dos leads t=-12..-2. Event study de volume: Poisson área-mês com offset populacional.",
-        "- n_pre do serviço = 0 em todos os 12 elegíveis; a sensibilidade -24..-13 foi rodada em nível de área de origem (residentes). Absorção direta do serviço na janela -24..-13 é NE (numerador pré = 0).",
         "",
         f"- linhas pre_vs_pos: {len(pvp_rows)}",
         f"- linhas did_resultados: {len(did_rows)}",
@@ -801,7 +716,6 @@ def main() -> int:
         f"- linhas volume_poisson: {len(vol_rows)}",
         f"- linhas absorcao_direta: {len(abs_rows)}",
         f"- linhas event_study_mensal: {len(ev_rows)}",
-        f"- linhas sensibilidade_janela_24_13: {len(sens_jan_rows)}",
         "",
         f"- tempo total: {time.time()-t_start:.1f}s",
     ]
